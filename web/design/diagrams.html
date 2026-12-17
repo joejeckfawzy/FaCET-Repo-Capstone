@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaCET-Repo Design Diagrams</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@600;800;900&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#00A847; --em:#10B981; --mint:#D1FAE5; --ink:#0F172A; --muted:#64748B; --line:#CBD5E1; --bg:#E9EFF6; }
+  body { margin:0; background:var(--bg); background-image:radial-gradient(#CBD5E1 1.5px,transparent 1.5px); background-size:22px 22px; font-family:Fredoka,system-ui,sans-serif; color:var(--ink); }
+  section { width:1400px; margin:30px auto; background:#fff; border-radius:28px; padding:28px 30px 30px; box-shadow:0 20px 50px -20px rgba(15,23,42,.25); }
+  h2 { font-family:Outfit,sans-serif; font-weight:900; font-size:30px; margin:0 0 4px; letter-spacing:-.02em; }
+  p.sub { margin:0 0 18px; color:var(--muted); font-size:14px; }
+  svg { display:block; width:100%; height:auto; font-family:Fredoka,system-ui,sans-serif; }
+  .t { font-size:13px; fill:var(--ink); }
+  .tb { font-size:15px; font-weight:700; fill:#fff; }
+  .tm { font-size:12px; fill:var(--muted); }
+  .th { font-family:Outfit,sans-serif; font-weight:900; font-size:20px; fill:var(--ink); }
+  .px { font-family:'Pixelify Sans',monospace; font-size:13px; letter-spacing:.06em; }
+  .key { font-weight:700; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ ARCHITECTURE -->
+<section id="architecture">
+<h2>System Architecture</h2>
+<p class="sub">Three-tier client–server architecture. The browser runs a single-page app that talks to a Python REST API over HTTPS; the API owns all business rules and is the only component that touches the database and the manuscript store.</p>
+<svg viewBox="0 0 1340 760">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#475569"/></marker>
+    <linearGradient id="gG" x1="0" x2="1"><stop offset="0" stop-color="#00A847"/><stop offset="1" stop-color="#10B981"/></linearGradient>
+    <linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#0EA5E9"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+    <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#EF4444"/></linearGradient>
+  </defs>
+  <!-- users -->
+  <g>
+    <text class="px" x="20" y="24" fill="#64748B">USERS</text>
+    <g transform="translate(20 40)">
+      <rect width="190" height="660" rx="22" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <g font-size="14">
+        <rect x="16" y="20" width="158" height="100" rx="16" fill="#fff" stroke="#E2E8F0"/><text x="95" y="62" text-anchor="middle" class="t key">Guest Viewer</text><text x="95" y="82" text-anchor="middle" class="tm">public, no account</text>
+        <rect x="16" y="140" width="158" height="100" rx="16" fill="#fff" stroke="#E2E8F0"/><text x="95" y="182" text-anchor="middle" class="t key">Student</text><text x="95" y="202" text-anchor="middle" class="tm">search · check · read</text>
+        <rect x="16" y="260" width="158" height="100" rx="16" fill="#fff" stroke="#E2E8F0"/><text x="95" y="302" text-anchor="middle" class="t key">Faculty Member</text><text x="95" y="322" text-anchor="middle" class="tm">adviser / panelist</text>
+        <rect x="16" y="380" width="158" height="100" rx="16" fill="#fff" stroke="#E2E8F0"/><text x="95" y="422" text-anchor="middle" class="t key">Capstone Coordinator</text><text x="95" y="442" text-anchor="middle" class="tm">records · reports</text>
+        <rect x="16" y="500" width="158" height="100" rx="16" fill="#fff" stroke="#E2E8F0"/><text x="95" y="542" text-anchor="middle" class="t key">System Administrator</text><text x="95" y="562" text-anchor="middle" class="tm">users · audit · backup</text>
+      </g>
+    </g>
+  </g>
+  <!-- presentation -->
+  <g transform="translate(260 40)">
+    <rect width="300" height="660" rx="24" fill="url(#gB)"/>
+    <text x="24" y="40" class="tb" font-size="18">1 · Presentation tier</text>
+    <text x="24" y="62" fill="#E0F2FE" font-size="13">Web browser (desktop, tablet, phone)</text>
+    <g font-size="13">
+      <rect x="20" y="86" width="260" height="70" rx="14" fill="#fff"/><text x="36" y="114" class="t key">Single-page app (HTML5/CSS3/JS)</text><text x="36" y="136" class="tm">ES modules · hash router · no build step</text>
+      <rect x="20" y="168" width="260" height="210" rx="14" fill="#fff"/><text x="36" y="194" class="t key">Views</text>
+      <text x="36" y="218" class="tm">• Boot · role picker · sign-in</text><text x="36" y="240" class="tm">• Console home (tiles, showcase, tour)</text>
+      <text x="36" y="262" class="tm">• Search · Capstone details · PDF viewer</text><text x="36" y="284" class="tm">• Title Check · Records · Wizard</text>
+      <text x="36" y="306" class="tm">• Faculty history · Analytics</text><text x="36" y="328" class="tm">• Admin: users · audit log</text><text x="36" y="350" class="tm">• Command palette (Ctrl+K)</text>
+      <rect x="20" y="390" width="260" height="96" rx="14" fill="#fff"/><text x="36" y="416" class="t key">core.js</text>
+      <text x="36" y="440" class="tm">auto-escaping templates (XSS)</text><text x="36" y="462" class="tm">fetch client · toasts · modals · sound</text>
+      <rect x="20" y="498" width="260" height="66" rx="14" fill="#fff"/><text x="36" y="524" class="t key">Theme</text><text x="36" y="546" class="tm">light / night · responsive · WCAG focus</text>
+      <rect x="20" y="576" width="260" height="62" rx="14" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-dasharray="5 5"/><text x="150" y="604" text-anchor="middle" class="tb" font-size="13">Browser PDF viewer</text><text x="150" y="624" text-anchor="middle" fill="#E0F2FE" font-size="12">inline manuscripts</text>
+    </g>
+  </g>
+  <!-- application -->
+  <g transform="translate(640 40)">
+    <rect width="380" height="660" rx="24" fill="url(#gG)"/>
+    <text x="24" y="40" class="tb" font-size="18">2 · Application tier</text>
+    <text x="24" y="62" fill="#D1FAE5" font-size="13">Python 3 server (server.py) · RESTful JSON API</text>
+    <g font-size="13">
+      <rect x="20" y="86" width="340" height="66" rx="14" fill="#fff"/><text x="36" y="112" class="t key">HTTP layer · router</text><text x="36" y="134" class="tm">security headers (CSP) · same-origin check · static files</text>
+      <rect x="20" y="164" width="340" height="66" rx="14" fill="#fff"/><text x="36" y="190" class="t key">security.py — auth &amp; RBAC</text><text x="36" y="212" class="tm">scrypt hashes · HttpOnly sessions · signed file links</text>
+      <rect x="20" y="242" width="340" height="110" rx="14" fill="#fff"/><text x="36" y="268" class="t key">api.py — business logic</text>
+      <text x="36" y="290" class="tm">capstones · status workflow · uploads · faculty</text><text x="36" y="312" class="tm">analytics · exports · users · audit</text><text x="36" y="334" class="tm">validation of BR-01 … BR-14 · parameterized SQL</text>
+      <rect x="20" y="364" width="164" height="96" rx="14" fill="#fff"/><text x="36" y="390" class="t key">similarity.py</text><text x="36" y="412" class="tm">token · trigram</text><text x="36" y="432" class="tm">edit dist. · contain</text>
+      <rect x="196" y="364" width="164" height="96" rx="14" fill="#fff"/><text x="212" y="390" class="t key">pdfgen.py</text><text x="212" y="412" class="tm">PDF rosters</text><text x="212" y="432" class="tm">CSV via csv module</text>
+      <rect x="20" y="472" width="340" height="66" rx="14" fill="#fff"/><text x="36" y="498" class="t key">Audit writer</text><text x="36" y="520" class="tm">create · update · delete · status · upload · export</text>
+      <rect x="20" y="550" width="340" height="88" rx="14" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-dasharray="5 5"/><text x="190" y="580" text-anchor="middle" class="tb" font-size="14">Backup scheduler (thread)</text><text x="190" y="602" text-anchor="middle" fill="#D1FAE5" font-size="12">every 24 h · keeps 14 copies · manual trigger</text><text x="190" y="622" text-anchor="middle" fill="#D1FAE5" font-size="12">(NFR-05)</text>
+    </g>
+  </g>
+  <!-- data -->
+  <g transform="translate(1100 40)">
+    <rect width="220" height="660" rx="24" fill="url(#gA)"/>
+    <text x="22" y="40" class="tb" font-size="18">3 · Data tier</text>
+    <text x="22" y="62" fill="#FFEDD5" font-size="13">storage/</text>
+    <g transform="translate(20 92)">
+      <path d="M0 18 a90 18 0 0 0 180 0 v130 a90 18 0 0 1 -180 0z" fill="#fff"/><ellipse cx="90" cy="18" rx="90" ry="18" fill="#FEF3C7"/>
+      <text x="90" y="74" text-anchor="middle" class="t key">Relational DB</text><text x="90" y="96" text-anchor="middle" class="tm">SQLite 3 (3NF, FKs on)</text><text x="90" y="116" text-anchor="middle" class="tm">8 tables · indexes</text><text x="90" y="136" text-anchor="middle" class="tm">append-only audit</text>
+    </g>
+    <g transform="translate(20 290)"><rect width="180" height="130" rx="16" fill="#fff"/><text x="90" y="44" text-anchor="middle" class="t key">Manuscript store</text><text x="90" y="68" text-anchor="middle" class="tm">PDF files ≤ 50 MB</text><text x="90" y="88" text-anchor="middle" class="tm">random names</text><text x="90" y="108" text-anchor="middle" class="tm">token-gated access</text></g>
+    <g transform="translate(20 450)"><rect width="180" height="110" rx="16" fill="#fff"/><text x="90" y="44" text-anchor="middle" class="t key">Backups</text><text x="90" y="68" text-anchor="middle" class="tm">online DB snapshots</text><text x="90" y="88" text-anchor="middle" class="tm">RPO 24 h · RTO &lt; 2 h</text></g>
+  </g>
+  <!-- arrows -->
+  <g stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#ar)">
+    <path d="M210 370 H254"/>
+    <path d="M562 300 H634" marker-start="url(#ar)"/>
+    <path d="M562 640 C600 640 600 520 634 520" stroke-dasharray="6 5"/>
+    <path d="M1022 230 H1116" marker-start="url(#ar)"/>
+    <path d="M1022 400 H1116" marker-start="url(#ar)"/>
+    <path d="M1022 620 C1060 620 1070 560 1116 560"/>
+  </g>
+  <g font-size="12" fill="#334155" font-weight="600">
+    <rect x="566" y="256" width="66" height="36" rx="8" fill="#fff" stroke="#CBD5E1"/><text x="599" y="271" text-anchor="middle">HTTPS</text><text x="599" y="286" text-anchor="middle">JSON</text>
+    <rect x="1030" y="196" width="80" height="26" rx="8" fill="#fff" stroke="#CBD5E1"/><text x="1070" y="214" text-anchor="middle">SQL (params)</text>
+    <rect x="1030" y="366" width="80" height="26" rx="8" fill="#fff" stroke="#CBD5E1"/><text x="1070" y="384" text-anchor="middle">file I/O</text>
+    <rect x="566" y="590" width="66" height="26" rx="8" fill="#fff" stroke="#CBD5E1"/><text x="599" y="608" text-anchor="middle">PDF</text>
+  </g>
+  <text x="670" y="745" text-anchor="middle" class="tm">Deployment: one Python process on a university server or low-cost cloud VM behind an HTTPS (TLS 1.3) reverse proxy such as Nginx or Caddy.</text>
+</svg>
+</section>
+
+<!-- ============================================================ ERD -->
+<section id="erd">
+<h2>Entity Relationship Diagram</h2>
+<p class="sub">Physical data model in Third Normal Form. PK = primary key, FK = foreign key, UQ = unique. Crow's foot marks the "many" side.</p>
+<svg viewBox="0 0 1340 780" id="erd-svg">
+  <defs>
+    <marker id="many" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M1 7 13 1M1 7 13 13M1 7 13 7" stroke="#334155" stroke-width="1.6" fill="none"/></marker>
+    <marker id="one" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M7 1V13M11 1V13" stroke="#334155" stroke-width="1.6"/></marker>
+    <marker id="zone" viewBox="0 0 20 14" refX="19" refY="7" markerWidth="20" markerHeight="14" orient="auto-start-reverse"><circle cx="6" cy="7" r="4" fill="#fff" stroke="#334155" stroke-width="1.6"/><path d="M15 1V13" stroke="#334155" stroke-width="1.6"/></marker>
+  </defs>
+  <g id="erd-lines" stroke="#334155" stroke-width="1.8" fill="none"></g>
+  <g id="erd-tables"></g>
+</svg>
+</section>
+
+<!-- ============================================================ NAVIGATION -->
+<section id="navigation">
+<h2>System Navigation</h2>
+<p class="sub">How each user moves through FaCET-Repo, from boot to every app screen. Each app lists the roles that can open it.</p>
+<svg viewBox="0 0 1340 700" id="nav-svg">
+  <defs><marker id="na" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#475569"/></marker></defs>
+  <g id="nav-lines" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#na)"></g>
+  <g id="nav-nodes"></g>
+</svg>
+</section>
+
+<!-- ============================================================ WIREFRAMES -->
+<section id="wireframes">
+<h2>Wireframes</h2>
+<p class="sub">Low-fidelity layouts that guided the UI. Gray blocks are content areas; green marks primary actions.</p>
+<svg viewBox="0 0 1340 900" id="wf-svg"></svg>
+</section>
+
+<script src="diagrams.js?v=2"></script>
+</body>
+</html>
