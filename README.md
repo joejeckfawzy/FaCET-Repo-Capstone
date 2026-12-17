@@ -92,5 +92,3 @@ storage/             database, manuscripts, backups (created at runtime)
 | GET / POST / PUT | /api/users, /api/users/{id} | Admin |
 | GET | /api/audit | Admin |
 | POST | /api/backup | Admin |
-
-test
